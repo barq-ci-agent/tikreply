@@ -642,8 +642,8 @@ window.TT_ENGINE = (function () {
       var active = isActive();
 
       html += '<div class="card">' +
-        '<div class="card-head"><span class="avatar">' + esc(item.person.slice(0, 1)) + '</span>' +
-        '<span class="person">' + esc(item.person) + '</span>' +
+        '<div class="card-head"><span class="avatar">' + esc(item.person.replace('@', '').slice(0, 1)) + '</span>' +
+        '<span class="person"><bdi>' + esc(item.person) + '</bdi></span>' +
         '<span class="when">' + esc(item.addedAt) + '</span></div>' +
         '<p class="msg">' + esc(item.text) + '</p>' +
         '<span class="chip">' + (reading.confidence === 'high' ? 'الفهم: ' + esc(reading.label) : 'الفهم: مش واضح') + '</span>' +
@@ -784,7 +784,7 @@ window.TT_ENGINE = (function () {
     } else {
       html += '<div class="card">' + entries.map(function (entry) {
         return '<div class="entry"><div class="entry-top">' +
-          '<span class="entry-name">' + esc(entry.person) + '</span>' +
+          '<span class="entry-name"><bdi>' + esc(entry.person) + '</bdi></span>' +
           '<span class="entry-when">' + esc(entry.at) + '</span></div>' +
           '<p class="entry-text">' + (entry.kind === 'dm' ? 'رسالة' : 'كومنت') + ' · ' + esc(entry.text) + '</p>' +
           '<p class="entry-status ' + (entry.status === 'skipped' ? 'skipped' : '') + '">' +
